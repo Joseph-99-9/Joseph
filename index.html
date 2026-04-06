@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOSEPH | IT Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Lexend+Exa:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050505;
+            --core: #eab308; 
+            --core-glow: rgba(234, 179, 8, 0.15);
+            --surface: rgba(15, 15, 15, 0.6);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --accent-2: rgba(63, 63, 70, 0.3);
+            --card-speed: 0.6s;
+        }
+
+        [data-theme="light"] {
+            --bg: #f4f4f5;
+            --core: #854d0e;
+            --core-glow: rgba(133, 77, 14, 0.1);
+            --surface: rgba(255, 255, 255, 0.7);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-main: #09090b;
+            --text-dim: #52525b;
+            --accent-2: rgba(212, 212, 216, 0.5);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Lexend Exa', sans-serif;
+            cursor: none; /* Custom cursor implementation */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* CUSTOM CURSOR */
+        #custom-cursor {
+            width: 20px; height: 20px;
+            background: var(--core);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+
+        /* KINETIC BACKGROUND - ENHANCED */
+        #orbit-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(1px);
+        }
+
+        .system-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 100px 20px;
+            perspective: 2000px;
+        }
+
+        /* THE CORE (HEADER) - NEOMORPHIC RADIANCE */
+        header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            margin-bottom: 120px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .profile-pic {
+            width: 260px; height: 260px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Organic shape */
+            object-fit: cover;
+            border: 2px solid var(--core);
+            padding: 10px;
+            box-shadow: 0 0 70px var(--core-glow);
+            transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05) rotate(3deg);
+            box-shadow: 0 0 100px var(--core);
+        }
+
+        header h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 5.5rem);
+            margin-top: 40px;
+            letter-spacing: 25px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--text-main), var(--core), var(--text-main));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--core-glow);
+            border: 1px solid var(--core);
+            color: var(--core);
+            padding: 8px 25px;
+            font-size: 0.65rem;
+            margin-bottom: 25px;
+            letter-spacing: 6px;
+            backdrop-filter: blur(5px);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        /* BENTO GRID - 3D INTERACTIVE */
+        .bento-grid {
+            width: 100%;
+            max-width: 1300px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+            padding: 45px;
+            position: relative;
+            transition: all var(--card-speed) cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--core), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .glass-card:hover::before { transform: translateX(100%); }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--core);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .about { grid-column: span 8; border-radius: 40px 5px 40px 5px; }
+        .education { grid-column: span 4; border-radius: 5px 40px 5px 40px; }
+        .contact { grid-column: span 4; border-radius: 40px 5px 5px 5px; }
+        .midterms { grid-column: span 5; border-radius: 5px; }
+        .finals { grid-column: span 3; border-radius: 5px 40px 40px 5px; }
+
+        h2 {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: var(--core);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        /* LINK BLADES - CYBERPUNK STYLE */
+        .link-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 12px;
+            background: var(--accent-2);
+            border-right: 0px solid var(--core);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .link-row:hover {
+            background: var(--core);
+            color: #000;
+            padding-left: 35px;
+            border-right-width: 10px;
+        }
+
+        .status-pill {
+            background: rgba(0,0,0,0.2);
+            padding: 4px 10px;
+            font-size: 0.5rem;
+            border-radius: 2px;
+        }
+
+        .contact-item {
+            display: flex; align-items: center; gap: 20px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .contact-item:hover { transform: translateX(10px); }
+
+        .icon-box {
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--accent-2);
+            border-radius: 12px;
+            color: var(--core);
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .contact-item:hover .icon-box {
+            background: var(--core);
+            color: #000;
+        }
+
+        .social-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 18px;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: 0.4s;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: rgba(255,255,255,0.03);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .social-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0%; height: 100%;
+            background: var(--text-main);
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .social-btn:hover::after { width: 100%; }
+        .social-btn:hover { color: var(--bg); }
+
+        .theme-toggle-btn {
+            position: fixed;
+            bottom: 40px; right: 40px;
+            z-index: 100;
+            width: 70px; height: 70px;
+            border: 1px solid var(--core);
+            background: var(--bg);
+            color: var(--core);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: var(--core);
+            color: #000;
+        }
+
+        footer {
+            margin-top: 150px;
+            padding: 80px 20px;
+            border-top: 1px solid var(--border);
+            width: 100%;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 12px;
+            opacity: 0.6;
+            background: linear-gradient(to bottom, transparent, var(--surface));
+        }
+
+        @media (max-width: 1024px) {
+            .about, .education, .contact, .midterms, .finals { grid-column: span 12; border-radius: 20px; }
+            * { cursor: auto !important; }
+            #custom-cursor { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+    <canvas id="orbit-canvas"></canvas>
+
+    <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()">
+        <i class="fa-solid fa-sun" id="themeIcon"></i>
+    </button>
+
+    <div class="system-container">
+        <header id="mainHeader">
+            <p class="badge">Bachelor of Science in Information Technology</p>
+            <div class="profile-container">
+                <img src="pic.jpg" alt="Bustamante Jr Joseph L" class="profile-pic">
+            </div>
+            <h1>BUSTAMANTE JR JOSEPH L</h1>
+            <p style="color: var(--text-dim); margin-top: 25px; font-weight: 200; letter-spacing: 3px; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.8;">Building the future of web systems through modern architecture and responsive design at PSAU.</p>
+        </header>
+
+        <div class="bento-grid">
+            
+            <div class="glass-card about">
+                <h2><i class="fa-solid fa-atom"></i> System Architect</h2>
+                <p style="line-height: 2.2; font-weight: 200; font-size: 0.9rem;">As a first-year Information Technology student at PSAU, I focus on web systems development. I am passionate about architectural logic and dedicated to creating seamless, user-centric digital experiences.</p>
+            </div>
+
+            <div class="glass-card education">
+                <h2><i class="fa-solid fa-scroll"></i> Education</h2>
+                <div style="margin-bottom: 30px; border-left: 2px solid var(--core); padding-left: 20px;">
+                    <strong style="letter-spacing: 2px;">PSAU</strong><br>
+                    <small style="color: var(--text-dim); text-transform: uppercase;">BS in Information Technology</small>
+                </div>
+                <div style="margin-bottom: 30px; border-left: 2px solid var(--border); padding-left: 20px;">
+                    <strong style="letter-spacing: 2px;">PHACI</strong><br>
+                    <small style="color: var(--text-dim); text-transform: uppercase;">HUMSS Strand Graduate</small>
+                </div>
+                <div style="border-left: 2px solid var(--border); padding-left: 20px;">
+                    <strong style="letter-spacing: 2px;">MES</strong><br>
+                    <small style="color: var(--text-dim); text-transform: uppercase;">Elementary</small>
+                </div>
+            </div>
+
+            <div class="glass-card contact">
+                <h2><i class="fa-solid fa-tower-broadcast"></i> Connect</h2>
+                
+                <a href="tel:09487751857" style="text-decoration: none; color: inherit;">
+                    <div class="contact-item">
+                        <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                        <div><small style="color:var(--text-dim); text-transform: uppercase; font-size: 0.5rem;">Mobile</small><br><strong>0948 775 1857</strong></div>
+                    </div>
+                </a>
+
+                <a href="mailto:josephlaquian09@gmail.com" style="text-decoration: none; color: inherit;">
+                    <div class="contact-item">
+                        <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                        <div><small style="color:var(--text-dim); text-transform: uppercase; font-size: 0.5rem;">Gmail</small><br><strong>josephlaquian09@gmail.com</strong></div>
+                    </div>
+                </a>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <a href="https://www.facebook.com/profile.php?id=61577715800389" target="_blank" class="social-btn"><i class="fa-brands fa-facebook"></i> FB</a>
+                    <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2F_u%2F_wantawsanwan%3Figsh%3DMTd6YTJqYmhmOTFnaA%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExdThxcE96SjNJNVg1emVsNnNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR4CoZKFg6jhhSh2ouMELN-DB1fc290FbOxH_L4DS93tMcbcjD-NuxtUs8YS_g_aem_3vfNgTueOwrtTSxNauJhsQ&h=AT5_19rZekIwBggc87oG72miuSS9eBMyCFBwW-re_OAb_xGS6vOK3Mmp5srrCMbVcqA1AF46884dUMwmELbwCppYU2Dwhb84KaeNQeNXN5DdUde1_pfmjSUIDO6bJih1" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i> IG</a>
+                </div>
+                
+                <a href="mailto:josephlaquian09@gmail.com" class="social-btn" style="border-color:var(--core); color:var(--core); margin-top: 20px;">
+                    <i class="fa-solid fa-paper-plane"></i> Send me an Email
+                </a>
+            </div>
+
+            <div class="glass-card midterms">
+                <h2><i class="fa-solid fa-binary"></i> Midterm Labs</h2>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 5px;">
+                    <a href="Resume.html" class="link-row">Resume Project <span class="status-pill">LIVE</span></a>
+                    <a href="List.html" class="link-row">Advanced Lists <span class="status-pill">LIVE</span></a>
+                    <a href="Image map.html" class="link-row">Image Map <span class="status-pill">LIVE</span></a>
+                    <a href="Request.html" class="link-row">Request <span class="status-pill">LIVE</span></a>
+                    <a href="Resume CSS.html" class="link-row">Resume CSS <span class="status-pill">LIVE</span></a>
+                    <a href="Display Property.html" class="link-row">Display Property <span class="status-pill">LIVE</span></a>
+                    <a href="Semantic.html" class="link-row">Semantic <span class="status-pill">LIVE</span></a>
+                </div>
+            </div>
+
+            <div class="glass-card finals">
+                <h2><i class="fa-solid fa-shield"></i> Finals</h2>
+                <div class="link-row" style="opacity: 0.3; cursor: not-allowed;">Upcoming <i class="fa-solid fa-lock"></i></div>
+                <div class="link-row" style="opacity: 0.3; cursor: not-allowed;">Upcoming <i class="fa-solid fa-lock"></i></div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 WS101 WEB SYSTEMS | DEVELOPED BY OTEP</p>
+        </footer>
+    </div>
+
+    <script>
+        const body = document.body;
+        const icon = document.getElementById('themeIcon');
+        const canvas = document.getElementById('orbit-canvas');
+        const ctx = canvas.getContext('2d');
+        const cursor = document.getElementById('custom-cursor');
+
+        // Custom Cursor Movement
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        function toggleTheme() {
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        // --- ENHANCED PARTICLE SYSTEM ---
+        let particles = [];
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for(let i=0; i<80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 3,
+                    speed: Math.random() * 1 + 0.2,
+                    opacity: Math.random()
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            const isLight = body.getAttribute('data-theme') === 'light';
+            ctx.fillStyle = isLight ? 'rgba(0,0,0,0.15)' : 'rgba(234, 179, 8, 0.4)';
+            
+            particles.forEach(p => {
+                p.y -= p.speed;
+                if(p.y < 0) p.y = canvas.height;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+
+        // 3D Tilt Interaction for Cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 15;
+                const rotateY = (centerX - x) / 15;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+            });
+        });
+    </script>
+</body>
+</html>
